@@ -102,7 +102,7 @@ Nothing is loaded from disk — every sprite, sound and map is generated at runt
 
 **Four weapons.** Rifle, SMG, shotgun and marksman rifle, each trading along a different axis rather than just doing more damage. Bots engage at a fraction of their own weapon's range, so shotgun carriers close to knife distance and marksmen hang back — emergent from the weapon table, with no extra AI code. The shotgun fires seven pellets per trigger pull, each with its own spread roll.
 
-**Three modes.** Skirmish is 4v4 on a tight compound; Battle is 6v6 on a map three times the area. Larger squads lengthen matches by only ~35%: more units means more simultaneous engagements, so casualties accumulate faster and the two effects nearly cancel. Survival is an endless wave director — composition escalates, reinforcements arrive every second wave, and spawns are kept at least 520px from the nearest survivor so nothing materialises in your lap. The wave you reach is the score.
+**Three modes.** Skirmish is 4v4 on a tight compound; Battle is 6v6 on a map 2.25× the area. Larger squads lengthen matches by only ~35%: more units means more simultaneous engagements, so casualties accumulate faster and the two effects nearly cancel. Survival is an endless wave director — composition escalates, reinforcements arrive every second wave, and spawns are kept at least 520px from the nearest survivor so nothing materialises in your lap. The wave you reach is the score.
 
 **Grenades.** A 2.2-second fuse, a three-tile blast, and throw distance that falls off with drag, so a grenade lobbed at maximum range lands short. Bots throw them too — they look for clustered targets behind cover they can't shoot through, which is the situation a grenade is actually for, rather than throwing on a timer.
 
@@ -153,6 +153,7 @@ Results append to `eval-results.jsonl` and `eval-traces.jsonl`, both committed h
 - **n=40 per arm.** Quota-bound. Only large effects are detectable.
 - **One model.** `gemini-3.5-flash-lite`, chosen for latency (~1s). A reasoning model might plan better; it would also be too slow for a 60Hz loop.
 - **Two prompt variants.** Running more until one wins would be p-hacking. Both are reported.
+- **v1 and v2 differ by two changes.** Coordinate snapping landed in the same commit as the v2 doctrine, so the gap between those two arms has two candidate causes rather than one. The order-mix shift is still the prompt alone — snapping rewrites coordinates, not order kinds, so `flank` going 0% to 6.2% cannot come from it — but the win-rate difference between v1 and v2 should not be read as the prompt effect on its own.
 - **Short engagements.** ~10 seconds. Plausibly too short for manoeuvre to pay, which is the leading explanation for the result.
 
 The commander is model-agnostic: `type AskFn = (system, user) => Promise<string>`. Swapping providers is one function.
